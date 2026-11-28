@@ -1,0 +1,13 @@
+se connecter en admin sur le serveur nextcloud et aller dans le menu du user admin puis selectionner "applications", puis "packs d'applications"
+chercher "collabora online" et cliquer sur "telecharger et activer"
+
+Si une erreur connexion timeout apparait dans les logs lors de l'installation de collabora online via l'interface d'administration de Nextcloud, il est possible de l'installer manuellement avec les commmandes suivantes :
+
+sudo snap run nextcloud.occ app:install richdocuments
+sudo snap run nextcloud.occ app:install richdocumentscode
+
+vous pouvez alors ouvrir des documents office en mode collaboratif
+si il y a le message d'erreur :
+    Échec du chargement du document
+    Le démarrage du serveur CODE intégré a échoué
+Cela vient possiblement d'un manque de memoire disponible, car pour pouvoir ouvrir un document office en mode collaboratif, il faut au minimum 2Go de memoire libre (verifier memoire disponible avec commande vmstat)

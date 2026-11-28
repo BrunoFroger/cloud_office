@@ -1,0 +1,63 @@
+Installation d'un serveur mail sur le serveur nextcloud
+
+a tester
+
+sudo apt update
+sudo apt install sendmail -y
+sudo apt install mailutils
+
+sudo vi /etc/hosts
+ajouter la ligne suivante
+127.0.0.1 localhost ://bfrcloud.zapto.org support
+
+sudo sendmailconfig
+repondre y a toutes les questions
+
+demarrage et activation du service 
+sudo systemctl restart sendmail
+
+
+tester l'envoi de mails
+echo "Ceci est un test depuis Sendmail sur Ubuntu." | mail -s "Sujet de test" votre-email@domaine.com
+
+
+configuration de nextcloud pour qu'il puisse envoyer des mails
+Pour configurer le serveur de messagerie dans Nextcloud (pour que Nextcloud puisse envoyer des e-mails système : réinitialisation de mot de passe, notifications, etc.), vous devez renseigner les paramètres SMTP dans le panneau d'administration.
+
+Étapes de configuration (Serveur e-mail global / Système)
+
+1. Connectez-vous à votre interface Nextcloud avec un compte administrateur.
+2. Cliquez sur votre avatar en haut à droite, puis sur Paramètres d'administration (Administration settings).
+3. Dans le menu de gauche, descendez jusqu'à la section Administration de base (Basic settings).
+4. Localisez la partie Serveur de messagerie (Email server).
+Vous aurez le choix entre deux modes principaux :
+
+Option A : Envoi via SMTP (Recommandé)
+
+Remplissez les champs selon les informations fournies par votre hébergeur ou votre service de messagerie (ex: OVH, Gmail, SendGrid, etc.) :
+• Mode d'envoi : Sélectionnez SMTP.
+• Chiffrement :
+	• SSL/TLS (souvent sur le port 465)
+	• ou STARTTLS (souvent sur le port 587)
+	• ou Aucun
+• Adresse du serveur : ex. ://example.com (ou smtp.gmail.com pour Gmail).
+• Port : 465 (SSL/TLS) ou 587 (STARTTLS).
+• Authentification requise : Cochez cette case.
+	• Nom d'utilisateur : Votre adresse e-mail complète (ex: ne-pas-repondre@mondomaine.fr).
+	• Mot de passe : Le mot de passe de votre boîte mail (ou un mot de passe d'application si vous utilisez la double authentification / 2FA chez Gmail ou autre).
+• Adresse de l'expéditeur (Sender address) : L'adresse e-mail qui apparaîtra comme expéditeur pour les e-mails envoyés par Nextcloud (ex: contact@mondomaine.fr).
+
+Option B : Serveur SMTP local (Sendmail / Postfix)
+
+• Mode d'envoi : Sélectionnez Sendmail si un serveur de mail (Postfix/Exim) est installé directement sur la même machine que Nextcloud.
+
+Envoyer un e-mail de test
+
+Une fois les champs remplis :
+1. Cliquez sur le bouton Envoyer un e-mail de test (Send email).
+2. Vérifiez votre boîte de réception. Si une erreur apparaît (par exemple « L'e-mail n'a pu être envoyé »), consultez les journaux de votre serveur Nextcloud (Logs) pour identifier un éventuel problème de certificat SSL, de port bloqué ou d'identifiants incorrects.
+
+
+
+
+Mot de passe application nextcloud dans gmail : ipynsbdbhyjgwonn

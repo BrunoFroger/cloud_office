@@ -5,9 +5,9 @@ sudo apt remove certbot
 
 # Installer snapd puis Certbot
 sudo apt update && sudo apt install snapd -y
-sudo snap install --classic certbot
-sudo ln -s /snap/bin/certbot /usr/bin/certbot
+sudo snap remove certbot
 
-# Vérifier
-certbot --version
+on peut alors utiliser la commande interne de nextcloud pour activer le https
 
+Activer le HTTPS (optionnel mais conseillé via Let's Encrypt) :
+sudo nextcloud.enable-https lets-encrypt
