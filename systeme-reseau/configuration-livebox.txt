@@ -1,0 +1,17 @@
+configuration de la livebox pour authoriser les acces externes au serveur nextcloud
+
+Se connecter a la livebox avec les identifiants admin
+
+fixer les adresses DHCP
+
+
+aller dans la rubrique reseau
+selectionner l'onglet DynDNS
+si necessaire ajout une entree vers la serveur DNS No-IP
+service : No-IP
+Nom d'hote/de domaine : bfrcloud.zapto.org
+Email Utilisateur : email de connection sur No-Ip
+Mot de passe : mot de passe sur le site No-Ip
+cliquer sur enregistrer
+
+Si le service est deja ouvert le champ "mise a jour" doit contenir une date

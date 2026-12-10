@@ -1,0 +1,14 @@
+configuration de la gestion d'une adresse IP dynamique pour l'acces au serveur Nextcloud
+
+- se connecter sur https://www.noip.com/login?ref_url=console&intended=dns%2Frecords
+- saisir vos identifiants
+
+aller dans l'onglet : DDNS & Remote Access
+puis : DNS Record 
+
+cliquer sur le bouton "Create Hostname"
+Type : A
+Host : bfrcloud
+menu deroulant : zapto.org
+IPv4 : laisser la valeur proposée
+TTL : auto
