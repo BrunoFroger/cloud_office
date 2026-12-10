@@ -3,8 +3,11 @@ configuration de la livebox pour authoriser les acces externes au serveur nextcl
 Se connecter a la livebox avec les identifiants admin
 
 fixer les adresses DHCP
+Aller dans la rubrique reseau
+selectionner l'onglet DHCP
+ajouter l'adresse IP de votre serveur nextcloud aux "Baux DHCP statiques"
 
-
+configurer l'acces externe 
 aller dans la rubrique reseau
 selectionner l'onglet DynDNS
 si necessaire ajout une entree vers la serveur DNS No-IP
@@ -15,3 +18,21 @@ Mot de passe : mot de passe sur le site No-Ip
 cliquer sur enregistrer
 
 Si le service est deja ouvert le champ "mise a jour" doit contenir une date
+
+configurer le NAT/PAT : ouverture des flux externes vers le serveur nextcloud
+ajouter 2 regles personnalisées pour les acces HTTP et HTTPS
+
+service : Web Server HTTP
+Port Interne : 80
+Port Externe : 80
+Protocole : TCP
+Equipement : nom de votre serveur nextcloud
+IP externes : Toutes
+
+service : Secure Web Server HTTPS
+Port Interne : 443
+Port Externe : 443
+Protocole : TCP
+Equipement : nom de votre serveur nextcloud
+IP externes : Toutes
+
